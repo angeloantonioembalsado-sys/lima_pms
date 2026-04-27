@@ -1,0 +1,418 @@
+:root{
+  --red:#c62828;
+  --dark-red:#8e0000;
+  --white:#ffffff;
+  --grey:#f4f4f4;
+  --text:#333;
+  --border:#d7d7d7;
+  --success:#2e7d32;
+  --danger:#c62828;
+}
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+/* 🔥 BACKGROUND FIX (LPU LOGO + OVERLAY) */
+body{
+  min-height:100vh;
+  color:var(--text);
+  background:
+    linear-gradient(rgba(198,40,40,0.75), rgba(142,0,0,0.75)),
+    url("assets/lpu_logo.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+
+/* PAGE */
+.rfid-user-page{
+  width:100%;
+  min-height:100vh;
+  padding:24px 30px 30px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* HEADER */
+.rfid-header{
+  text-align:center;
+  margin-bottom:35px;
+  color:var(--white);
+}
+
+.rfid-logo{
+  width:90px;
+  height:90px;
+  object-fit:contain;
+  margin-bottom:10px;
+  background:rgba(255,255,255,0.12);
+  border-radius:50%;
+  padding:8px;
+}
+
+.rfid-header h1{
+  font-size:28px;
+  font-weight:600;
+  text-shadow:0 2px 10px rgba(0,0,0,0.18);
+}
+
+/* MAIN LAYOUT */
+.rfid-user-content{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  align-items:center;
+  gap:40px;
+  max-width:1200px;
+  width:100%;
+  margin:0 auto;
+}
+
+/* LEFT SIDE */
+.rfid-left{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CLOCK WRAP */
+.rfid-big-clock{
+  width:290px;
+  height:290px;
+  border-radius:50%;
+  border:10px solid var(--white);
+  background:rgba(255,255,255,0.9);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  box-shadow:0 10px 28px rgba(0,0,0,0.22);
+  backdrop-filter: blur(4px);
+}
+
+/* ANALOG CLOCK */
+.clock-face{
+  width:100%;
+  height:100%;
+  position:relative;
+  border-radius:50%;
+}
+
+.clock-mark{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:4px;
+  height:18px;
+  background:var(--text);
+  transform-origin:center -120px;
+  border-radius:4px;
+}
+
+.hand{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform-origin:bottom center;
+  transform:translateX(-50%);
+  border-radius:10px;
+}
+
+.hour-hand{
+  width:8px;
+  height:70px;
+  background:var(--text);
+  margin-top:-70px;
+}
+
+.minute-hand{
+  width:6px;
+  height:100px;
+  background:var(--text);
+  margin-top:-100px;
+}
+
+.second-hand{
+  width:3px;
+  height:110px;
+  background:var(--red);
+  margin-top:-110px;
+}
+
+.clock-center{
+  width:18px;
+  height:18px;
+  background:var(--text);
+  border-radius:50%;
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* DIGITAL CLOCK */
+.rfid-big-clock-digital{
+  text-align:center;
+  margin-top:18px;
+  color:var(--white);
+}
+
+#liveClock{
+  font-size:24px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+#liveDate{
+  font-size:14px;
+  opacity:0.95;
+}
+
+/* RIGHT SIDE PANEL */
+.rfid-right{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.rfid-card-panel{
+  width:100%;
+  max-width:570px;
+  min-height:410px;
+  background:rgba(255,255,255,0.95);
+  border-radius:16px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px;
+  border-top:6px solid var(--red);
+  backdrop-filter: blur(6px);
+}
+
+/* DEFAULT VIEW */
+.rfid-default-view{
+  width:100%;
+  text-align:center;
+}
+
+.scan-text{
+  font-size:24px;
+  color:#999;
+  margin-bottom:30px;
+  font-weight:600;
+}
+
+#defaultTime{
+  font-size:30px;
+  font-weight:700;
+  color:var(--red);
+}
+
+/* SCANNED VIEW */
+.rfid-scanned-view{
+  width:100%;
+  text-align:center;
+  animation:fadeInScale 0.25s ease;
+}
+
+.rfid-profile-image{
+  width:100px;
+  height:100px;
+  object-fit:cover;
+  border-radius:50%;
+  margin:0 auto 18px;
+  display:block;
+  border:4px solid var(--red);
+  background:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+#rfidUserName{
+  font-size:30px;
+  font-weight:700;
+  margin-bottom:8px;
+  color:var(--red);
+}
+
+#rfidDepartment{
+  font-size:18px;
+  color:#444;
+  margin-bottom:12px;
+}
+
+#rfidEmployeeId{
+  font-size:17px;
+  margin-bottom:18px;
+  letter-spacing:0.4px;
+  color:#555;
+}
+
+#rfidScanTime{
+  font-size:30px;
+  font-weight:700;
+  margin-bottom:24px;
+  color:var(--text);
+}
+
+.rfid-success-badge{
+  display:inline-block;
+  background:var(--success);
+  color:var(--white);
+  padding:12px 20px;
+  border-radius:6px;
+  font-size:20px;
+  letter-spacing:0.4px;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+}
+
+.rfid-success-badge.out{
+  background:var(--danger);
+}
+
+.rfid-success-badge.error{
+  background:#555;
+}
+
+/* HIDDEN */
+.hidden{
+  display:none;
+}
+
+/* ANIMATION */
+@keyframes fadeInScale{
+  from{
+    opacity:0;
+    transform:scale(0.95);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .rfid-user-content{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .rfid-left,
+  .rfid-right{
+    justify-content:center;
+  }
+
+  .rfid-card-panel{
+    min-height:360px;
+  }
+}
+
+@media (max-width:768px){
+  .rfid-user-page{
+    padding:20px 16px 24px;
+  }
+
+  .rfid-header h1{
+    font-size:22px;
+  }
+
+  .rfid-logo{
+    width:72px;
+    height:72px;
+  }
+
+  .rfid-big-clock{
+    width:250px;
+    height:250px;
+  }
+
+  .clock-mark{
+    transform-origin:center -105px;
+  }
+
+  .hour-hand{
+    height:58px;
+    margin-top:-58px;
+  }
+
+  .minute-hand{
+    height:82px;
+    margin-top:-82px;
+  }
+
+  .second-hand{
+    height:92px;
+    margin-top:-92px;
+  }
+
+  .rfid-card-panel{
+    padding:20px;
+    min-height:320px;
+  }
+
+  #rfidUserName{
+    font-size:24px;
+  }
+
+  #rfidScanTime{
+    font-size:24px;
+  }
+
+  .rfid-success-badge{
+    font-size:16px;
+  }
+}
+
+/* MANUAL ENTRY */
+.manual-entry-box{
+  margin-top:28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+
+.manual-entry-label{
+  font-size:15px;
+  color:#666;
+  font-weight:600;
+}
+
+#manualEmployeeId{
+  width:100%;
+  max-width:280px;
+  padding:12px 14px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  outline:none;
+  font-size:15px;
+  text-align:center;
+}
+
+#manualEmployeeId:focus{
+  border-color:var(--red);
+  box-shadow:0 0 0 2px rgba(198,40,40,0.12);
+}
+
+.manual-entry-box button{
+  padding:10px 18px;
+  border:none;
+  background:var(--red);
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.2s;
+}
+
+.manual-entry-box button:hover{
+  background:var(--dark-red);
+}

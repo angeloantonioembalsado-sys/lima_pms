@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LIMA PMS</title>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-page">
+  <div class="login-box">
+    <img class="rfid_logo" src="assets/images.jpg" alt="LIMA logo"/>
+    <h1>Admin Login</h1>
+
+    <form onsubmit="login(); return false;">
+      <input id="username" placeholder="Username">
+      <input id="password" type="password" placeholder="Password">
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="loginError"></p>
+  </div>
+</div>
+
+<!-- SYSTEM -->
+<div id="mainSystem" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo"><h2>LIMA PMS</h2></div>
+    <ul class="nav">
+      <li onclick="showSection('dashboard')">Dashboard</li>
+      <li onclick="showSection('professors')">Professors</li>
+      <li onclick="showSection('logs')">Attendance Logs</li>
+      <li onclick="showSection('reports')">Reports</li>
+      <li onclick="logout()">Logout</li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="clock" id="clock"></div>
+
+    <!-- DASHBOARD -->
+    <div class="section" id="dashboard">
+      <h1>Dashboard Overview</h1>
+
+      <div class="dashboard-grid">
+        <div class="card" onclick="showTotalProf()">
+          <h2 id="totalProf">0</h2>
+          <p>Total Professors</p>
+        </div>
+
+        <div class="card" onclick="showPresentToday()">
+          <h2 id="present">0</h2>
+          <p>Present Today</p>
+        </div>
+
+        <div class="card" onclick="showLogsSummary()">
+          <h2 id="logsCount">0</h2>
+          <p>Attendance Logs</p>
+        </div>
+
+        <div class="card" onclick="showScheduleSummary()">
+          <h2>📅</h2>
+          <p>View by Date</p>
+        </div>
+      </div>
+
+      <div id="dashboardOutput" style="margin-top:20px;"></div>
+    </div>
+
+    <!-- PROFESSORS -->
+    <div class="section hidden" id="professors">
+      <h1>Professor Management</h1>
+
+      <input id="searchInput" placeholder="Search..." onkeyup="searchProfessor()">
+      <div style="margin:10px 0;">
+        <button onclick="openAddModal()">Add Professor</button>
+        <button onclick="openEditTable()">Edit Professors</button>
+      </div>
+
+      <div id="profList"></div>
+
+      <div id="editTableContainer" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>ID</th>
+              <th>Subject</th>
+              <th>Schedule</th>
+              <th>Time</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="profBody"></tbody>
+        </table>
+
+        <button onclick="closeEditTable()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- LOGS -->
+    <div class="section hidden" id="logs">
+      <h1>Attendance Logs</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>ID</th>
+            <th>Department</th>
+            <th>Action</th>
+            <th>Time</th>
+            <th>Hours Rendered</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+
+    <div class="section hidden" id="reports">
+      <h1>Monthly Reports</h1>
+
+      <div style="margin:10px 0;">
+        <input type="month" id="reportMonth">
+        <button onclick="loadMonthlyReports()">Generate Report</button>
+        <button onclick="downloadMonthlyReport()">Download PDF</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Subject</th>
+            <th>Week 1</th>
+            <th>Week 2</th>
+            <th>Week 3</th>
+            <th>Week 4</th>
+            <th>Week 5</th>
+            <th>Total Hours</th>
+            <th>Days Present</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="reportBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div id="profModal" class="modal" style="display:none;">
+  <div class="modal-content schedule-modal">
+    <h2 id="profName"></h2>
+
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Schedule</th>
+          <th>Time</th>
+          <th>Department</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="scheduleBody"></tbody>
+    </table>
+
+    <button onclick="closeProfModal()">Close</button>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Edit Professor</h3>
+    <input id="editName" placeholder="Name">
+    <input id="editId" disabled placeholder="Employee ID">
+    <input id="editSubject" placeholder="Subject">
+    <input id="editSchedule" placeholder="Schedule">
+    <input id="editTime" placeholder="Time">
+    <input id="editDept" placeholder="Department">
+    <input type="file" id="editPhotoFile" accept="image/*">
+    <select id="editStatus">
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+    <br><br>
+    <button onclick="saveEdit()">Save</button>
+    <button onclick="closeEditModal()">Cancel</button>
+
+  </div>
+</div>
+
+<!-- ADD MODAL -->
+<div id="addModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Add Professor</h3>
+    <input id="addName" placeholder="Name">
+    <input id="addId" placeholder="Employee ID">
+    <input id="addSubject" placeholder="Subject">
+    <input id="addSchedule" placeholder="Schedule">
+    <input id="addTime" placeholder="Time">
+    <input id="addDept" placeholder="Department">
+    <input type="file" id="addPhotoFile" accept="image/*">
+    <select id="addStatus">
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+    <br><br>
+    <button onclick="saveNewProfessor()">Add</button>
+    <button onclick="closeAddModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- RFID POPUP MODAL -->
+<div id="rfidPopup" class="modal" style="display:none;">
+  <div class="modal-content rfid-popup-box">
+    <h2 id="rfidPopupStatus">SCAN SUCCESS</h2>
+    <div class="rfid-popup-info">
+      <h3 id="rfidPopupName"></h3>
+      <p id="rfidPopupTime"></p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+</body>
+</html>
